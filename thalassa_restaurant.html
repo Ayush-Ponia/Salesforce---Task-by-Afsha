@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thalassa Restaurant - Lead Submission</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+            max-width: 480px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-badge {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .form-header h1 {
+            color: #1a1a1a;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+
+        input.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .source-badge {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            color: #0ea5e9;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+        }
+
+        .success-message h2 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .success-message p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 22px;
+            }
+
+            input[type="text"],
+            input[type="tel"],
+            input[type="email"] {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <div class="logo-badge">T</div>
+            <h1>Thalassa Restaurant</h1>
+            <p>Capture guest details effortlessly</p>
+        </div>
+
+        <div class="source-badge">
+            Lead Source: Thalassa Restaurant
+        </div>
+
+        <form id="leadForm" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00D26000000HtyS" method="POST">
+            <input type="hidden" name="oid" value="00D26000000HtyS">
+            <input type="hidden" name="retURL" value="http://salesforce.com">
+            <input type="hidden" name="lead_source" value="Thalassa Restaurant">
+
+            <div class="form-group">
+                <label for="first_name">Full Name <span class="required">*</span></label>
+                <input id="first_name" name="first_name" type="text" maxlength="80" required placeholder="Enter full name" />
+                <div class="error-message" id="name_error">Please enter the full name</div>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile Number <span class="required">*</span></label>
+                <input id="mobile" name="mobile" type="tel" maxlength="40" required placeholder="+971 XX XXX XXXX" />
+                <div class="error-message" id="mobile_error">Please enter a valid mobile number</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input id="email" name="email" type="email" maxlength="80" required placeholder="example@email.com" />
+                <div class="error-message" id="email_error">Please enter a valid email address</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Submit Lead</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2>Success!</h2>
+            <p>Lead submitted successfully. Thank you!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phoneRegex = /^[+]?[\d\s()-]{8,}$/;
+
+        // Real-time validation
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorMsg = document.getElementById(this.id.replace('first_name', 'name').replace('mobile', 'mobile') + '_error');
+                if (errorMsg) {
+                    errorMsg.classList.remove('show');
+                }
+            });
+
+            input.addEventListener('blur', function() {
+                validateField(this);
+            });
+        });
+
+        function validateField(field) {
+            const errorMsg = document.getElementById(field.id.replace('first_name', 'name').replace('mobile', 'mobile') + '_error');
+            
+            if (!field.value.trim()) {
+                field.classList.add('error');
+                if (errorMsg) errorMsg.classList.add('show');
+                return false;
+            }
+
+            if (field.type === 'email' && !emailRegex.test(field.value.trim())) {
+                field.classList.add('error');
+                if (errorMsg) {
+                    errorMsg.textContent = 'Please enter a valid email address';
+                    errorMsg.classList.add('show');
+                }
+                return false;
+            }
+
+            if (field.id === 'mobile' && !phoneRegex.test(field.value.trim())) {
+                field.classList.add('error');
+                if (errorMsg) {
+                    errorMsg.textContent = 'Please enter a valid mobile number';
+                    errorMsg.classList.add('show');
+                }
+                return false;
+            }
+
+            return true;
+        }
+
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('input[required]');
+            
+            inputs.forEach(input => {
+                if (!validateField(input)) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Form will submit to Salesforce
+        });
+    </script>
+</body>
+</html>
